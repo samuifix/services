@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom components */
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors duration-200 inline-block;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors duration-200 inline-block;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-primary-600 text-primary-600 px-6 py-3 rounded-lg font-semibold hover:bg-primary-600 hover:text-white transition-colors duration-200 inline-block;
+  }
+  
+  .section-title {
+    @apply text-center mb-12;
+  }
+  
+  .section-title h2 {
+    @apply text-3xl md:text-4xl font-bold text-gray-900 mb-4;
+  }
+  
+  .section-title h2 span {
+    @apply text-primary-600;
+  }
+  
+  .section-title p {
+    @apply text-gray-600 text-lg max-w-2xl mx-auto;
+  }
+  
+  /* Hero Section */
+  .hero-section {
+    @apply bg-gradient-to-br from-primary-50 to-primary-100 py-20 md:py-32;
+  }
+  
+  /* Service Card */
+  .service-card {
+    @apply bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden;
+  }
+  
+  .service-card img {
+    @apply w-full h-48 object-cover;
+  }
+  
+  .service-card-content {
+    @apply p-6;
+  }
+  
+  /* Category Card */
+  .category-card {
+    @apply bg-white rounded-lg p-6 text-center hover:shadow-lg transition-shadow duration-300 border border-gray-200;
+  }
+  
+  .category-card-icon {
+    @apply w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-full flex items-center justify-center text-primary-600 text-2xl;
+  }
+  
+  /* Modern Navigation Menu Styles */
+  .nav-modern-menu li {
+    @apply relative;
+  }
+  
+  .nav-modern-menu li > a {
+    @apply block px-4 py-2 text-gray-700 hover:text-primary-600 transition-colors duration-200 font-medium;
+  }
+  
+  .nav-modern-menu li.active > a,
+  .nav-modern-menu li.current-menu-item > a {
+    @apply text-primary-600;
+  }
+  
+  .nav-modern-menu li.menu-item-has-children > a::after {
+    content: '';
+    @apply inline-block ml-1 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-current;
+  }
+  
+  .nav-modern-menu .sub-menu,
+  .nav-modern-menu ul {
+    @apply absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50 opacity-0 invisible transition-all duration-200;
+  }
+  
+  .nav-modern-menu li:hover > .sub-menu,
+  .nav-modern-menu li:hover > ul {
+    @apply opacity-100 visible;
+  }
+  
+  .nav-modern-menu .sub-menu li,
+  .nav-modern-menu ul li {
+    @apply block;
+  }
+  
+  .nav-modern-menu .sub-menu li a,
+  .nav-modern-menu ul li a {
+    @apply px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600;
+  }
+  
+  /* Mobile menu styles */
+  @media (max-width: 768px) {
+    .nav-modern-menu .sub-menu,
+    .nav-modern-menu ul {
+      @apply static opacity-100 visible shadow-none border-none bg-transparent w-full;
+    }
+    
+    .nav-modern-menu li.menu-item-has-children > a::after {
+      @apply rotate-90;
+    }
+  }
+  
+  /* Footer Styles */
+  .footer-modern h4 {
+    @apply text-white font-semibold mb-4 text-lg;
+  }
+  
+  .footer-modern ul {
+    @apply space-y-2;
+  }
+  
+  .footer-modern ul li a {
+    @apply text-gray-400 hover:text-white transition-colors duration-200;
+  }
+  
+  /* Loading Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  /* Trust Indicators */
+  .trust-badge {
+    @apply flex items-center space-x-2 text-gray-600;
+  }
+
+  .trust-badge svg {
+    @apply w-5 h-5 text-primary-600;
+  }
+
+  /* Testimonial Card */
+  .testimonial-card {
+    @apply bg-white rounded-xl shadow-md p-6 border border-gray-100;
+  }
+
+  .testimonial-card blockquote {
+    @apply text-gray-700 italic mb-4;
+  }
+
+  .testimonial-card .author {
+    @apply flex items-center space-x-3;
+  }
+
+  .testimonial-card .author img {
+    @apply w-12 h-12 rounded-full object-cover;
+  }
+
+  /* Service Grid */
+  .service-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8;
+  }
+
+  /* Filter Button */
+  .filter-btn {
+    @apply px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-700 transition-colors duration-200;
+  }
+
+  .filter-btn.active {
+    @apply bg-primary-600 text-white border-primary-600;
+  }
+
+  /* Rating Stars */
+  .rating-stars {
+    @apply flex items-center space-x-1;
+  }
+
+  .rating-stars svg {
+    @apply w-5 h-5;
+  }
+
+  .rating-stars svg.filled {
+    @apply text-yellow-400;
+  }
+
+  .rating-stars svg.empty {
+    @apply text-gray-300;
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+
+  /* Back to Top Button */
+  .back-to-top {
+    @apply fixed bottom-8 right-8 bg-primary-600 text-white p-3 rounded-full shadow-lg hover:bg-primary-700 transition-all duration-300 opacity-0 invisible z-50;
+  }
+
+  .back-to-top.visible {
+    @apply opacity-100 visible;
+  }
+
+  /* Mobile Optimizations */
+  @media (max-width: 640px) {
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline {
+      @apply px-4 py-2.5 text-sm;
+    }
+
+    .section-title h2 {
+      @apply text-2xl;
+    }
+  }
+
+  /* Touch-friendly targets */
+  @media (hover: none) and (pointer: coarse) {
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline,
+    .filter-btn {
+      @apply min-h-[44px] min-w-[44px];
+    }
+  }
+}

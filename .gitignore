@@ -1,0 +1,31 @@
+# === Root .gitignore for monorepo (frontend + @core) ===
+
+# ---- Frontend (Next.js) ----
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*.local
+frontend/.vercel
+
+# ---- Backend (Laravel @core) ----
+@core/vendor/
+@core/.env
+@core/.env.backup
+@core/.env.production
+@core/node_modules/
+@core/public/storage
+@core/storage/*.key
+@core/storage/logs/*
+@core/storage/app/analytics/
+@core/storage/app/analytics/service-account-credentials.json
+@core/bootstrap/cache/*
+!@core/bootstrap/cache/.gitkeep
+@core/npm-debug.log
+@core/.phpunit.result.cache
+@core/.idea/
+@core/.vscode/
+
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+*.log
